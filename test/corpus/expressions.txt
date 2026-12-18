@@ -1304,6 +1304,24 @@ BEGIN { $x | $y; }
           right: (scratch_variable))))))
 
 ============================================
+Bitwise OR binds more tightly than logical AND
+============================================
+BEGIN { 1 && 2 | 3; }
+---
+(source_file
+  (action_block
+    (probes_list
+      (probe
+        provider: (begin_end_provider)))
+    (action
+      (expression_statement
+        (binary_expression
+          left: (integer_literal)
+          right: (binary_expression
+            left: (integer_literal)
+            right: (integer_literal)))))))
+
+============================================
 Logical AND
 ============================================
 BEGIN { $x && $y; }
