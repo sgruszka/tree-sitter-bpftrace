@@ -3115,10 +3115,6 @@
         {
           "type": "import_statement",
           "named": true
-        },
-        {
-          "type": "map_declaration",
-          "named": true
         }
       ]
     }
@@ -4250,6 +4246,10 @@
         },
         {
           "type": "macro_definition",
+          "named": true
+        },
+        {
+          "type": "map_declaration",
           "named": true
         },
         {
