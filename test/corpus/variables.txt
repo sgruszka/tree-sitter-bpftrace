@@ -152,13 +152,12 @@ Map declaration
 let @a = hash(100); begin { @a[0] = 0; }
 ---
 (source_file
-  (preamble
-    (map_declaration
-      (map_variable)
-      (call_expression
-        function: (identifier)
-        arguments: (arguments
-          (integer_literal)))))
+  (map_declaration
+    (map_variable)
+    (call_expression
+      function: (identifier)
+      arguments: (arguments
+        (integer_literal))))
   (action_block
     (probes_list
       (probe
@@ -169,6 +168,43 @@ let @a = hash(100); begin { @a[0] = 0; }
           (indexes_list
             (integer_literal)))
         right: (integer_literal)))))
+
+============================================
+Map declarations between actions and macros
+============================================
+begin {}
+let @a = hash(1);
+macro f() {}
+let @b = hash(2);
+end {}
+---
+(source_file
+  (action_block
+    (probes_list
+      (probe
+        provider: (begin_end_provider)))
+    (action))
+  (map_declaration
+    (map_variable)
+    (call_expression
+      function: (identifier)
+      arguments: (arguments
+        (integer_literal))))
+  (macro_definition
+    name: (identifier)
+    parameters: (macro_parameters)
+    body: (block))
+  (map_declaration
+    (map_variable)
+    (call_expression
+      function: (identifier)
+      arguments: (arguments
+        (integer_literal))))
+  (action_block
+    (probes_list
+      (probe
+        provider: (begin_end_provider)))
+    (action)))
 
 ============================================
 Discard assignment

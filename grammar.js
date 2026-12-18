@@ -45,6 +45,7 @@ module.exports = grammar({
       repeat(choice(
         $.action_block,
         $.macro_definition,
+        $.map_declaration,
       )),
     ),
 
@@ -62,7 +63,6 @@ module.exports = grammar({
       seq($.c_union, optional(';')),
       seq($.c_enum, optional(';')),
       $.import_statement,
-      $.map_declaration,
     ),
 
     config_block: $ => seq(
